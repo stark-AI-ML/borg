@@ -1,17 +1,20 @@
-package main
+// package main
 
-import (
-	// "os"
-	// "os/exec"
-	// "path/filepath"
-	"bytes"
-	"encoding/json"
-	"fmt"
-	"io"
-	"net/http"
+// import (
+// 	// "os"
+// 	// "os/exec"
+// 	// "path/filepath"
+// 	"bytes"
+// 	"encoding/json"
+// 	"fmt"
+// 	"io"
+// 	"log"
+// 	"net/http"
 
-	"github.com/gordonklaus/portaudio"
-)
+// 	"github.com/gordonklaus/portaudio"
+// 	"github.com/joho/godotenv"
+// 	"github.com/stark-AI-ML/borg/telegram"
+// )
 
 func listen() {
 	portaudio.Initialize()
@@ -99,4 +102,22 @@ func main() {
 
 	fmt.Println("Listening on :8080")
 	http.ListenAndServe(":8080", nil)
+
+	// Load .env
+	err := godotenv.Load()
+	if err != nil {
+		log.Fatal("Error loading .env")
+	}
+
+	// Create bot
+	bot, err := telegram.NewBot()
+
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	log.Println("Logged in as:", bot.Self.UserName)
+
+	// Start Telegram update loop
+	telegram.Run(bot)
 }
