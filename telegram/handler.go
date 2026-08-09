@@ -88,10 +88,36 @@ func Run(bot *tgbotapi.BotAPI) {
 			)
 			bot.Send(msg)
 
-		case "/get_task":
+		// case "/get_task":
 
-			tasks := Get_task()
+		// 	task := Get_task()
+		// }
+
+		case "upload_video":
+			if update.CallbackQuery != nil {
+
+				callback := update.CallbackQuery
+
+				// Acknowledge button click
+				bot.Request(tgbotapi.NewCallback(
+					callback.ID,
+					"",
+				))
+
+				switch callback.Data {
+
+				case "shlok_ids":
+
+					msg := tgbotapi.NewMessage(
+						callback.Message.Chat.ID,
+						"Choose what you want to do:",
+					)
+
+					msg.ReplyMarkup = Upload_video()
+
+					bot.Send(msg)
+				}
+			}
 		}
-
 	}
 }
